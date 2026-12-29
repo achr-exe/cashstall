@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CashStall</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+:root{--b:#5a1226;--bd:#3a0a18;--gold:#e8c27a;--rose:#f3b8c2;--ink:#fff3ef;--mut:#e0bcc3;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--ink);min-height:100vh;
+background:radial-gradient(circle at 15% 10%,#8c2a48 0,transparent 40%),radial-gradient(circle at 90% 30%,#6d1a35 0,transparent 45%),radial-gradient(circle at 40% 100%,#7a2340 0,transparent 50%),#3a0a18;background-attachment:fixed}
+header{background:rgba(58,10,24,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:16px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+header h1{margin:0;font-family:'Playfair Display',serif;font-size:24px;color:var(--gold);letter-spacing:1px}
+header h1::after{content:" ✦";font-size:14px;color:var(--rose)}
+header span{font-size:12px;color:var(--mut);letter-spacing:.5px}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 18px 60px;display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:880px){.wrap{grid-template-columns:420px 1fr}}
+.card{background:rgba(255,255,255,.07);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 10px 40px rgba(0,0,0,.25);animation:up .6s ease both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h2{margin:0 0 14px;font-family:'Playfair Display',serif;font-size:19px;color:var(--gold);font-weight:600}
+label{display:block;font-size:11px;color:var(--mut);margin:12px 0 5px;letter-spacing:.8px;text-transform:uppercase}
+input,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;font:inherit;font-size:14px;background:rgba(0,0,0,.22);color:var(--ink);transition:.25s}
+input::placeholder{color:#b98e96}input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,194,122,.15)}
+input[type=file]{font-size:12px;padding:9px}
+input[type=checkbox]{width:auto;accent-color:#e8c27a;margin-right:6px}
+button{border:0;border-radius:99px;padding:13px 18px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:.25s}
+button:hover{transform:translateY(-2px)}button:active{transform:scale(.98)}
+.pri{background:linear-gradient(135deg,#fff3ef,#f3b8c2);color:var(--bd);width:100%;margin-top:12px;box-shadow:0 8px 24px rgba(243,184,194,.25)}
+.gold{background:linear-gradient(135deg,#f3d58f,#d9a94f);color:var(--bd);width:100%;margin-top:12px;box-shadow:0 8px 24px rgba(232,194,122,.25)}
+.ghost{background:rgba(255,255,255,.08)!important;color:var(--gold)!important;border:1px dashed rgba(232,194,122,.5);width:100%;margin-top:12px}
+.x{background:none;color:var(--mut);padding:6px 4px;font-size:12px}
+.prod{background:rgba(0,0,0,.15);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.hero{height:200px;border-radius:20px;background:linear-gradient(135deg,#a33a5a,#4a1024) center/cover;color:#fff;display:flex;align-items:flex-end;padding:20px;font-family:'Playfair Display',serif;font-size:28px;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:18px}
+.p{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:rgba(0,0,0,.2);transition:.3s;animation:up .5s ease both}
+.p:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.p .im{aspect-ratio:1;background:linear-gradient(135deg,#7a2640,#5a1226) center/cover;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:12px}
+.p div.t{padding:12px}.p b{display:block;font-size:14px;font-weight:500}.p small{color:var(--gold);font-weight:600;font-size:13px}
+.note{font-size:12px;color:var(--mut);margin-top:10px;line-height:1.6}
+.step{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f3d58f,#d9a94f);color:var(--bd);border-radius:50%;width:26px;height:26px;font-family:Poppins;font-size:12px;font-weight:700;margin-right:8px}
+.opay{background:rgba(232,194,122,.08);border:1px solid rgba(232,194,122,.45);border-radius:20px;padding:16px;margin-top:12px;text-align:center}
+.opay big{display:block;font-size:28px;letter-spacing:3px;color:var(--gold);margin:8px 0;font-weight:600}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:#8a3049;border-radius:9px}
+.ov{position:fixed;inset:0;background:rgba(40,6,16,.82);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.ov.on{display:flex}
+.ok{max-width:380px;width:100%;text-align:center;background:linear-gradient(160deg,#7a2340,#4a0e1f);border:1px solid rgba(232,194,122,.5);border-radius:28px;padding:32px 24px;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+.tick{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(135deg,#f3d58f,#d9a94f);color:#3a0a18;font-size:40px;line-height:76px;font-weight:700}
+.ok h3{font-family:'Playfair Display',serif;font-size:26px;color:#e8c27a;margin:0 0 6px}
+.ok p{font-size:13px;color:#e0bcc3;line-height:1.6;margin:6px 0}
+.ref{display:inline-block;background:rgba(0,0,0,.25);border-radius:99px;padding:6px 14px;font-size:12px;color:#fff3ef;margin:8px 0}
+.conf{position:fixed;top:-20px;font-size:20px;animation:fall 3s linear forwards;pointer-events:none;z-index:60}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.2}}
+nav{display:flex;gap:6px;background:rgba(0,0,0,.25);padding:4px;border-radius:99px}
+.tab{background:none;color:var(--mut);padding:8px 16px;font-size:13px}.tab.on{background:linear-gradient(135deg,#f3d58f,#d9a94f);color:var(--bd)}
+.shop{margin-top:22px}.shop .hero{height:130px;font-size:22px}.shop h3{margin:0}
+.ord{background:rgba(232,194,122,.15);color:var(--gold);width:100%;margin-top:8px;padding:8px;font-size:12px}
+.tag{font-size:11px;color:var(--mut);margin-top:6px}
+#mktView .card{background:transparent;border:0;box-shadow:none;padding:6px 0;backdrop-filter:none}
+#mktView h2{font-size:32px;text-align:center;margin:10px 0 4px}
+#mktView>.card>.note:first-of-type{text-align:center;font-size:13px}
+#q{max-width:420px;display:block;margin:14px auto 0;border-radius:99px;padding:13px 20px;text-align:center;background:rgba(255,255,255,.08)}
+.shop{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:28px;padding:14px;margin-top:28px;box-shadow:0 12px 40px rgba(0,0,0,.25);animation:up .6s ease both}
+.shop .hero{height:150px;border-radius:22px;font-size:26px}
+.shop .tag{margin:12px 6px 0;font-size:12px;letter-spacing:.4px}
+.shop .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:12px}
+.shop .p{border-radius:18px;background:rgba(0,0,0,.18);border:0}
+.shop .p .im{aspect-ratio:1/1;border-radius:18px 18px 0 0}
+.shop .p b{font-weight:500;font-size:13px}
+.ord{border-radius:99px;background:rgba(232,194,122,.14);transition:.25s}.ord:hover{background:var(--gold);color:var(--bd)}
+.card,.shop,.p{animation:none!important}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.p.rv.in:hover{transform:translateY(-5px)}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+.view-in{animation:vin .55s cubic-bezier(.2,.7,.2,1) both}
+.view-out{animation:vout .28s ease both}
+@keyframes vin{from{opacity:0;transform:translateY(16px) scale(.99);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes vout{to{opacity:0;transform:translateY(-10px);filter:blur(4px)}}
+html{scroll-behavior:smooth}
+.ov{transition:opacity .35s ease;opacity:0;pointer-events:none;display:flex!important;visibility:hidden}
+.ov.on{opacity:1;pointer-events:auto;visibility:visible}
+@media(prefers-reduced-motion:reduce){.view-in,.view-out{animation:none}html{scroll-behavior:auto}}
+</style></head><body>
+<header><h1>CashStall</h1><nav><button class="tab on" id="t1" onclick="show('sell')">Sell</button><button class="tab" id="t2" onclick="show('mkt')">Marketplace</button></nav></header>
+<div class="wrap view-in" id="sellView">
+<div>
+<div class="card"><h2><span class="step">1</span>Your shop 🌸</h2>
+<label>Shop name</label><input id="sn" placeholder="e.g. Ada's Fabrics">
+<label>Your name</label><input id="on" placeholder="Your full name">
+<label>Email (for your card receipt)</label><input id="em" type="email" placeholder="you@email.com">
+<label>Phone / WhatsApp</label><input id="ph" placeholder="08...">
+<label>Location</label><input id="lo" placeholder="Town, state">
+<label>Photo of your place</label><input id="hp" type="file" accept="image/*">
+</div>
+<div class="card" style="margin-top:16px"><h2><span class="step">2</span>Products 🛍️</h2><div id="ps"></div>
+<button class="pri ghost" style="background:#f3e8e5;color:var(--b)" onclick="add()">+ Add product</button></div>
+<div class="card" style="margin-top:16px"><h2><span class="step">3</span>Pay and send 💌</h2>
+<p class="note">Pay the $5 listing fee by card or OPay transfer, then send your listing on WhatsApp. Attach your photos in the chat after it opens.</p>
+<div class="opay"><div class="note" style="margin:0">Pay with OPay (send $5 in naira)</div><big>8126886608</big><button class="gold" style="margin-top:4px" onclick="navigator.clipboard.writeText('8126886608');this.textContent='Copied!'">Copy OPay number</button></div>
+<p class="note">Open the OPay app, choose Transfer to OPay account, and enter this number. Check the name shown, then pay and keep your receipt.</p>
+<button class="gold" onclick="pay()">Pay $5 with your card 💳</button>
+<label style="margin-top:12px"><input type="checkbox" id="paid" style="width:auto"> I have paid the $5 fee (OPay or card)</label>
+<button class="pri" onclick="send()">Send my listing on WhatsApp</button>
+<p class="note">Listings are shared by the CashStall owner (e.g. on WhatsApp Status). Payment is confirmed manually.</p></div>
+</div>
+<div class="card"><h2>Shop preview ✨</h2><div class="hero" id="hero"><span id="hn">Your shop name</span></div>
+<p class="note" id="hi"></p><div class="grid" id="gr"></div></div>
+</div>
+<div class="ov" id="ov"><div class="ok"><div class="tick">✓</div><h3>Payment successful</h3>
+<p>Thank you! Your $5 listing fee is paid.</p><div class="ref" id="rf"></div>
+<p>Last step: tap below to send your shop details on WhatsApp, then attach your photos in the chat.</p>
+<button class="gold" onclick="send();">Send my listing on WhatsApp 💌</button>
+<button class="ghost" onclick="document.getElementById('ov').classList.remove('on');show('mkt')">See my shop in the marketplace 🛍️</button></div></div>
+<div class="wrap" id="mktView" style="display:none;grid-template-columns:1fr">
+<div class="card"><h2>Marketplace 🌷</h2><p class="note" style="margin-top:0">Shops that have paid their $5 listing fee. Tap a product to order on WhatsApp.</p>
+<input id="q" placeholder="search cute things ✿" oninput="mk()" style="margin-top:10px"><div id="shops"></div></div></div>
+<script>
+const WA="2348126886608";
+const PAY_LINK="";
+let items=[];
+function add(){items.push({n:"",p:"",img:""});draw()}
+function draw(){const c=document.getElementById('ps');c.innerHTML=items.map((it,i)=>`<div class="prod"><div class="row"><input placeholder="Product name" value="${it.n.replace(/"/g,'&quot;')}" oninput="items[${i}].n=this.value;prev()"><input placeholder="Price ₦" value="${it.p}" oninput="items[${i}].p=this.value;prev()"></div><input type="file" accept="image/*" style="margin-top:8px" onchange="pic(${i},this)"><button class="x" onclick="items.splice(${i},1);draw()">Remove</button></div>`).join('');prev()}
+function pic(i,e){const f=e.files[0];if(f){items[i].img=URL.createObjectURL(f);items[i].file=f;prev()}}
+function prev(){const v=id=>document.getElementById(id).value;
+document.getElementById('hn').textContent=v('sn')||'Your shop name';
+document.getElementById('hi').textContent=[v('lo'),v('ph')].filter(Boolean).join(' · ');
+document.getElementById('gr').innerHTML=items.map(it=>`<div class="p"><div class="im" style="${it.img?`background-image:url(${it.img})`:''}">${it.img?'':'No photo'}</div><div class="t"><b>${it.n||'Product'}</b><small>${it.p?'₦'+it.p:''}</small></div></div>`).join('')}
+['sn','on','ph','lo'].forEach(i=>document.getElementById(i).addEventListener('input',prev));
+document.getElementById('hp').onchange=e=>{const f=e.target.files[0];if(f)heroFile=f;if(f)document.getElementById('hero').style.backgroundImage=`linear-gradient(#0004,#0008),url(${URL.createObjectURL(f)})`};
+const PAYSTACK_PUBLIC_KEY="";
+const FEE_NGN=7500;
+function success(ref){publish();document.getElementById('rf').textContent='Ref: '+ref;document.getElementById('ov').classList.add('on');
+for(let i=0;i<30;i++){const c=document.createElement('div');c.className='conf';c.textContent=['✨','🌸','💰','✦'][i%4];c.style.left=Math.random()*100+'vw';c.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),5000)}}
+function pay(){
+const em=document.getElementById('em').value.trim();
+if(!em||!em.includes('@')){alert("Enter your email first so your card receipt can be sent.");return}
+if(!PAYSTACK_PUBLIC_KEY){alert("Card payments are not switched on yet. Please use the OPay number for now.");return}
+if(typeof PaystackPop==="undefined"){alert("Payment window could not load. Check your internet and try again.");return}
+PaystackPop.setup({key:PAYSTACK_PUBLIC_KEY,email:em,amount:FEE_NGN*100,currency:"NGN",
+metadata:{shop:document.getElementById('sn').value},
+callback:function(r){document.getElementById('paid').checked=true;success(r.reference);},
+onClose:function(){}}).openIframe()}
+function send(){const v=id=>document.getElementById(id).value.trim();
+if(!v('sn')||!items.some(i=>i.n)){alert("Add a shop name and at least one product.");return}
+if(!document.getElementById('paid').checked){alert("Please pay the $5 fee first.");return}
+let m=`New CashStall listing\nShop: ${v('sn')}\nOwner: ${v('on')}\nPhone: ${v('ph')}\nLocation: ${v('lo')}\n\nProducts:\n`+items.filter(i=>i.n).map((i,k)=>`${k+1}. ${i.n} - ₦${i.p}`).join('\n')+`\n\nI paid the $5 fee. Photos attached below.`;
+publish();window.open(`https://wa.me/${WA}?text=${encodeURIComponent(m)}`,'_blank')}
+
+let heroFile=null;
+const PUBLISHED=[];
+const rd=(f,max)=>new Promise(r=>{if(!f)return r("");const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const s=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.7))};i.onerror=()=>r("");i.src=u});
+async function publish(){const v=id=>document.getElementById(id).value.trim();if(!v('sn')||!items.some(i=>i.n))return;
+const shop={id:Date.now(),name:v('sn'),owner:v('on'),phone:v('ph'),loc:v('lo'),hero:await rd(heroFile,700),
+products:await Promise.all(items.filter(i=>i.n).map(async i=>({n:i.n,p:i.p,img:await rd(i.file,400)})))};
+const all=JSON.parse(localStorage.getItem('cs_shops')||'[]');all.unshift(shop);
+try{localStorage.setItem('cs_shops',JSON.stringify(all))}catch(e){alert("Photos too big to save here. Try smaller photos.")}}
+let cur='sell';
+function show(w){if(w==cur&&document.getElementById(w=='sell'?'sellView':'mktView').style.display!='none')return;
+const a=document.getElementById(cur=='sell'?'sellView':'mktView'),b=document.getElementById(w=='sell'?'sellView':'mktView');
+document.getElementById('t1').classList.toggle('on',w=='sell');document.getElementById('t2').classList.toggle('on',w=='mkt');
+a.classList.add('view-out');
+setTimeout(()=>{a.classList.remove('view-out');a.style.display='none';b.style.display=w=='sell'?'':'grid';if(w=='mkt')mk();
+window.scrollTo({top:0,behavior:'smooth'});b.classList.remove('view-in');void b.offsetWidth;b.classList.add('view-in');cur=w},280)}
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function mk(){const q=document.getElementById('q').value.toLowerCase();
+const all=[...PUBLISHED,...JSON.parse(localStorage.getItem('cs_shops')||'[]')].filter(s=>!q||(s.name+s.products.map(p=>p.n).join(' ')).toLowerCase().includes(q));
+document.getElementById('shops').innerHTML=all.length?all.map(s=>{let ph=String(s.phone||'').replace(/\D/g,'');if(ph.startsWith('0'))ph='234'+ph.slice(1);
+return `<div class="shop"><div class="hero" style="${s.hero?`background-image:linear-gradient(#0003,#0009),url(${s.hero})`:''}"><span>${esc(s.name)}</span></div>
+<div class="tag">${esc(s.loc)} ${s.phone?'· '+esc(s.phone):''}</div><div class="grid">${s.products.map(p=>`<div class="p"><div class="im" style="${p.img?`background-image:url(${p.img})`:''}">${p.img?'':'No photo'}</div><div class="t"><b>${esc(p.n)}</b><small>${p.p?'₦'+esc(p.p):''}</small>
+<button class="ord" onclick="window.open('https://wa.me/${ph}?text='+encodeURIComponent('Hi, I saw ${esc(p.n).replace(/'/g,"")} on CashStall. Is it available?'),'_blank')">Order on WhatsApp</button></div></div>`).join('')}</div></div>`}).join(''):'<p class="note">No shops here yet. Quiet and cosy for now 🕯️</p>'}
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+function reveal(){document.querySelectorAll('.card:not(.rv),.shop:not(.rv),.p:not(.rv),.hero:not(.rv)').forEach((el,i)=>{if(el.closest('.ok'))return;el.classList.add('rv');el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)})}
+new MutationObserver(reveal).observe(document.body,{childList:true,subtree:true});
+reveal();
+add();
+</script><script src="https://js.paystack.co/v1/inline.js"></script></body></html>
